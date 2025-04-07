@@ -1,0 +1,41 @@
+{
+    "003_TKA": {
+        "log_file_path": "data/cleaned_logs/archive,143.tar.dir/vplog.2022-11-04-17_23_47_filtered.log",
+        "offset": 736
+    },
+
+    "005_TKA": {
+        "log_file_path": "data/cleaned_logs/archive,140.tar.dir/vplog.2023-01-18-13_44_37_filtered.log",
+        "offset": 408
+    },
+
+    "009_TKA": {
+        "log_file_path": "data/cleaned_logs/archive,139.tar.dir/vplog.2023-01-19-10_39_54_filtered.log",
+        "offset": 870
+    },
+
+    "011_TKA": {
+        "log_file_path": "data/cleaned_logs/archive,123.tar.dir/vplog.2023-01-19-13_31_05_filtered.log",
+        "offset": 461
+    },
+
+    "037_TKA": {
+        "log_file_path": "data/cleaned_logs/archive,138.tar.dir/vplog.2023-05-24-13_52_05_filtered.log",
+        "offset": 1241
+    },
+
+    "001_PKA": {
+        "log_file_path": "data/cleaned_logs/archive,142.tar.dir/vplog.2022-11-04-12_58_34_filtered.log",
+        "offset": 1146
+    },
+
+    "004_PKA": {
+        "log_file_path": "data/cleaned_logs/archive,130.tar.dir/vplog.2023-01-18-11_27_09_filtered.log",
+        "offset": 501
+    },
+
+    "006_PKA": {
+        "log_file_path": "data/cleaned_logs/archive,126.tar.dir/vplog.2023-01-18-15_25_15_filtered.log",
+        "offset": 451
+    }
+}
