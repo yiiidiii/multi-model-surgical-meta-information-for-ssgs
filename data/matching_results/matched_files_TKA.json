@@ -1,0 +1,58 @@
+{
+    "003_TKA.json": [
+        "archive,143.tar.dir/vplog.2022-11-04-17_23_47_filtered.log_key_actions.json",
+        [
+            632947.9165988611,
+            1118207.9859913213,
+            0.4339622641509434
+        ]
+    ],
+    "005_TKA.json": [
+        "archive,140.tar.dir/vplog.2023-01-18-13_44_37_filtered.log_key_actions.json",
+        [
+            563416.8715604891,
+            968372.7479945906,
+            0.41818181818181815
+        ]
+    ],
+    "007_TKA.json": [
+        "archive,138.tar.dir/vplog.2023-05-24-13_52_05_filtered.log_key_actions.json",
+        [
+            103030.0416577615,
+            117241.08188641825,
+            0.12121212121212122
+        ]
+    ],
+    "009_TKA.json": [
+        "archive,139.tar.dir/vplog.2023-01-19-10_39_54_filtered.log_key_actions.json",
+        [
+            121528.78704522994,
+            212675.3773291524,
+            0.42857142857142855
+        ]
+    ],
+    "011_TKA.json": [
+        "archive,123.tar.dir/vplog.2023-01-19-13_31_05_filtered.log_key_actions.json",
+        [
+            191697.36992746958,
+            332948.0635582367,
+            0.42424242424242425
+        ]
+    ],
+    "037_TKA.json": [
+        "archive,138.tar.dir/vplog.2023-05-24-13_52_05_filtered.log_key_actions.json",
+        [
+            52515.86558264848,
+            78773.79837397272,
+            0.3333333333333333
+        ]
+    ],
+    "038_TKA.json": [
+        "archive,139.tar.dir/vplog.2023-01-19-10_39_54_filtered.log_key_actions.json",
+        [
+            134941.1936438748,
+            161271.1826475577,
+            0.16326530612244897
+        ]
+    ]
+}
