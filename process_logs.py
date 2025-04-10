@@ -89,15 +89,31 @@ def clean_log_v2(log_lines):
     image_info_pattern = re.compile(r'Image|png|jpg|jpeg|bmp', re.IGNORECASE)
     robot_cache_pattern = re.compile(r'robot start cache', re.IGNORECASE)
     frame_cache_pattern = re.compile(r'frame start cache', re.IGNORECASE)
+    caught_error_pattern = re.compile(r'CAUGHT AN ERROR:', re.IGNORECASE)
+    loop_pattern = re.compile(r'Loop', re.IGNORECASE)
+    send_cmd_pattern = re.compile(r'_SendCmd', re.IGNORECASE)
+    button_text_pattern = re.compile(r'BUTTON TEXT TOO LONG', re.IGNORECASE)
+    data_set_pattern = re.compile(r'Data::Set', re.IGNORECASE)
+    create_haptic_pattern = re.compile(r'Create Haptic', re.IGNORECASE)
+    triple_closing_brace_pattern = re.compile(r'^}}}')
+    session_pattern = re.compile(r'Session', re.IGNORECASE)
 
     for line in log_lines:
         # Skip lines that match unwanted patterns
         if (warning_pattern.search(line) or
-                error_suppression_pattern.search(line) or
-                file_path_pattern.search(line) or
-                image_info_pattern.search(line) or
-                robot_cache_pattern.search(line) or
-                frame_cache_pattern.search(line)):
+            error_suppression_pattern.search(line) or
+            file_path_pattern.search(line) or
+            image_info_pattern.search(line) or
+            robot_cache_pattern.search(line) or
+            frame_cache_pattern.search(line) or
+            caught_error_pattern.search(line) or
+            loop_pattern.search(line) or
+            send_cmd_pattern.search(line) or
+            button_text_pattern.search(line) or
+            data_set_pattern.search(line) or
+            create_haptic_pattern.search(line) or
+            triple_closing_brace_pattern.search(line) or
+            session_pattern.search(line)):
             continue
 
         # Append the cleaned log line if it passes all filters
@@ -187,7 +203,7 @@ def filter_all_log_files():
                     cleaned_file.writelines(cleaned_log_content)
 
 
-def extract_keyactions_all_takes(cleared_logs_path, KEY_ACTIONS):
+def extract_keyactions_all_takes(cleared_logs_path, key_actions):
     """
     takes the filtered log files from the directory "data/cleaned_logs" and iterates through all takes and logs files to extract
     the key action from them. They are each saved in a json in the folder "data/keyframes_log"
@@ -212,7 +228,7 @@ def extract_keyactions_all_takes(cleared_logs_path, KEY_ACTIONS):
                 log_content = f.readlines()
 
             # Extract and display the key actions with timestamps
-            sorted_key_actions = extract_key_actions(log_content, KEY_ACITONS)
+            sorted_key_actions = extract_key_actions(log_content, key_actions)
             print(sorted_key_actions)  # Display results to check
 
             # save the key actions
@@ -221,10 +237,19 @@ def extract_keyactions_all_takes(cleared_logs_path, KEY_ACTIONS):
                 json.dump(json_key_actions, f, indent=4)
 
 
-if __name__ == '__main__':
-    KEY_ACITONS = ["MakoLabel " + action for action in PHASES_MAKO_LABEL]
+def main():
+    key_actions = ["MakoLabel " + action for action in PHASES_MAKO_LABEL]
     cleared_logs_path = "data/cleaned_logs"
 
-    extract_keyactions_all_takes(cleared_logs_path, KEY_ACITONS)
+    extract_keyactions_all_takes(cleared_logs_path, key_actions)
 
-    pass
+
+if __name__ == '__main__':
+    log_path = "data/cleaned_logs/archive,4.tar.dir/vplog.2018-11-21-03_58_58_filtered"
+    with open(log_path + ".log") as l:
+        log_content = l.readlines()
+
+    log_filtered = clean_log_v2(log_content)
+
+    with open(log_path + "_n.log", "w") as f:
+        f.writelines(log_filtered)
