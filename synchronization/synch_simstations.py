@@ -4,10 +4,9 @@ import numpy as np
 from glob import glob
 from tqdm import tqdm
 import json
-from process_logs import get_start_time, get_time_difference, get_lines_at_time
-from datetime import datetime, timedelta
+from extraction.process_logs import get_start_time, get_lines_at_time
+from datetime import timedelta
 from synch_video_log import create_frame_with_text
-from config import FONT_DATA
 
 
 def get_take_data(take_name):

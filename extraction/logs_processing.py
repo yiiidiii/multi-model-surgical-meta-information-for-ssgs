@@ -97,6 +97,13 @@ def clean_log_v2(log_lines):
     create_haptic_pattern = re.compile(r'Create Haptic', re.IGNORECASE)
     triple_closing_brace_pattern = re.compile(r'^}}}')
     session_pattern = re.compile(r'Session', re.IGNORECASE)
+    get_preference_pattern = re.compile(r'GetPreference', re.IGNORECASE)
+    ndi_pattern = re.compile(r'NDI_type', re.IGNORECASE)
+    crisis_pattern = re.compile(r'CRISIS', re.IGNORECASE)
+    memory_pattern = re.compile(r'vmstat:|free:', re.IGNORECASE)
+    application_pattern = re.compile(r'Application Version|Version:|Guidance Module', re.IGNORECASE)
+    thread_pattern = re.compile(r'Thread GetSharedVal', re.IGNORECASE)
+
 
     for line in log_lines:
         # Skip lines that match unwanted patterns
@@ -113,7 +120,13 @@ def clean_log_v2(log_lines):
             data_set_pattern.search(line) or
             create_haptic_pattern.search(line) or
             triple_closing_brace_pattern.search(line) or
-            session_pattern.search(line)):
+            session_pattern.search(line) or
+            get_preference_pattern.search(line) or
+            ndi_pattern.search(line) or
+            crisis_pattern.search(line) or
+            memory_pattern.search(line) or
+            application_pattern.search(line) or
+            thread_pattern.search(line)):
             continue
 
         # Append the cleaned log line if it passes all filters
@@ -158,11 +171,10 @@ def extract_key_actions(log_content, key_actions):
 
 def filter_all_log_files():
     """
-    filters the log files from all takes and saves them into the folder "data/cleaned_logs"
+    filters the log files from all takes defined at ORIGINAL_LOG_BASE_PATH and saves them into the folder "data/cleaned_logs_final"
     :return: None
     """
 
-    # TODO: define parameters
     take_paths = sorted(os.listdir(ORIGINAL_LOG_BASE_PATH))
     take_paths = [path for path in take_paths if not path.endswith(".gz")]
 
@@ -170,7 +182,7 @@ def filter_all_log_files():
     for log_dir in take_paths:
         log_dir_path = os.path.join(ORIGINAL_LOG_BASE_PATH, log_dir)  # .../AllSimulatedSessions/archive,4...
         dir_name = os.path.basename(log_dir_path)
-        FILTERED_LOGDIR_BASE_PATH = os.path.join("data/cleaned_logs/", dir_name)
+        FILTERED_LOGDIR_BASE_PATH = os.path.join("../data/cleaned_logs_final/", dir_name)
         os.makedirs(FILTERED_LOGDIR_BASE_PATH, exist_ok=True)
 
         # check if current file is a dir
@@ -190,13 +202,14 @@ def filter_all_log_files():
             # for each log file in the log folder, filter out unnecessary entries and save them into a new log file in "data/cleaned_logs"
             for log_file in sorted(log_dir_paths):  # .../AllSimulatedSessions/archive,4.../log
                 LOG_FILE_PATH = os.path.join(log_dir_path, log, log_file)  # .../AllSimulatedSessions/archive,4.../log/vplog...
-                with open(LOG_FILE_PATH) as f:
+                with open(LOG_FILE_PATH, "r") as f:
                     log_content = f.readlines()
                     print("duration: ", get_duration(log_content))
 
-                FILTERED_FILE_PATH = os.path.join(FILTERED_LOGDIR_BASE_PATH, log_file + '_filtered.log')
                 # Clean the log file with the new filters
+                FILTERED_FILE_PATH = os.path.join(FILTERED_LOGDIR_BASE_PATH, log_file + '_filtered.log')
                 cleaned_log_content = filter_lines(LOG_FILE_PATH, MESSAGES_TO_REMOVE)
+                cleaned_log_content = clean_log_v2(cleaned_log_content)
 
                 # Save the further cleaned log to a new file
                 with open(FILTERED_FILE_PATH, 'w') as cleaned_file:
@@ -239,13 +252,15 @@ def extract_keyactions_all_takes(cleared_logs_path, key_actions):
 
 def main():
     key_actions = ["MakoLabel " + action for action in PHASES_MAKO_LABEL]
-    cleared_logs_path = "data/cleaned_logs"
+    cleared_logs_path = "../data/cleaned_logs"
 
     extract_keyactions_all_takes(cleared_logs_path, key_actions)
 
 
 if __name__ == '__main__':
-    log_path = "data/cleaned_logs/archive,4.tar.dir/vplog.2018-11-21-03_58_58_filtered"
+    filter_all_log_files()
+
+    """log_path = "data/cleaned_logs/archive,4.tar.dir/vplog.2018-11-21-03_58_58_filtered"
     with open(log_path + ".log") as l:
         log_content = l.readlines()
 
@@ -253,3 +268,4 @@ if __name__ == '__main__':
 
     with open(log_path + "_n.log", "w") as f:
         f.writelines(log_filtered)
+"""
