@@ -4,7 +4,7 @@ import numpy as np
 from glob import glob
 from tqdm import tqdm
 import json
-from extraction.process_logs import get_start_time, get_lines_at_time
+from extraction.logs_processing import get_start_time, get_lines_at_time
 from datetime import timedelta
 from synch_video_log import create_frame_with_text
 
@@ -172,8 +172,8 @@ def merge_videos(video_paths, output_path, take="003_TKA"):
 
 if __name__ == '__main__':
 
-    # take_list = ["003_TKA", "005_TKA", "009_TKA", "011_TKA", "037_TKA", "001_PKA", "004_PKA", "006_PKA"]
-    take_list = ["005_TKA"]
+    take_list = ["003_TKA", "005_TKA", "009_TKA", "011_TKA", "037_TKA", "001_PKA", "004_PKA", "006_PKA"]
+    # take_list = ["005_TKA"]
 
     for take in take_list:
         in_frames_path = f"/Volumes/T9/IDP/simstation_camera_views/{take}"

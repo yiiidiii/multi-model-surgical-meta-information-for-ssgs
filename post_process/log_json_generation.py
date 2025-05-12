@@ -19,7 +19,7 @@ def get_median_time(log_lines):
     return median_time
 
 
-def parse_log_to_json(log_content):
+def parse_log_to_json(log_content, offset):
     median_time = get_median_time(log_content) # in datetime format
 
     # Parse each line
@@ -56,12 +56,12 @@ def parse_log_to_json(log_content):
     # Initialize dictionary with empty lists for all seconds in range
     total_seconds = int((end_time - start_time).total_seconds())
     result = {}
-    for sec in range(total_seconds + 1):
+    for sec in range(total_seconds + 1 + offset):
         result[f"{sec:0>6}"] = []
 
     # Add log lines to their respective seconds
     for line in parsed_lines:
-        result[f"{line['seconds_from_start']:0>6}"].append(line['raw_line'])
+        result[f"{line['seconds_from_start']+offset:0>6}"].append(line['raw_line'])
 
     return result
 
@@ -79,7 +79,7 @@ for take, match in matching_results.items():
 
     with open(log_path, "r") as log_file:
         log_lines = log_file.readlines()
-    log_json = parse_log_to_json(log_lines)
+    log_json = parse_log_to_json(log_lines, offset)
 
     with open(f"data/logs_json_format/{take}_log.json", "w") as l:
         json.dump(log_json, l, indent=4)
