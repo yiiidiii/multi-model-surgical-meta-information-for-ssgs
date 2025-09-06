@@ -1,12 +1,6 @@
 import json
 import re
 import datetime
-import sys
-from collections import defaultdict
-
-from PIL.ImageChops import offset
-
-from extraction.logs_processing import get_duration
 
 timestamp_pattern = re.compile(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})')
 timestamp_format = '%Y-%m-%d %H:%M:%S'

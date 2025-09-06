@@ -55,6 +55,9 @@ def wrap_text(text, max_width):
 
     for line in text:
 
+        if len(line) > 499:
+            line = line[:490] + "[...]"
+
         words = line.split()
         lines = []
         current_line = []
@@ -81,6 +84,17 @@ def wrap_text(text, max_width):
 
 
 def create_frame_with_text(log_text_curr, log_text_last, img, ratio=2):
+    """creates frame with the log text given in the params. If the current logs are empty, all log entries from last
+    timepoint with logs are displayed in gray
+
+    :param log_text_curr: current log text
+    :param log_text_last: last log text
+    :param img: image
+    :param ratio: ratio between frame width and height
+    """
+
+    if log_text_curr != []:
+        log_text_last = log_text_last[:-3]
 
     # --- new frame properties ---
     img_height, img_width = img.shape[:2]
@@ -117,12 +131,6 @@ def create_frame_with_text(log_text_curr, log_text_last, img, ratio=2):
     return new_frame
 
 
-""" x_pos = (img_width - text_width) // 2
-y_pos = new_height + ((img_height - new_height) + text_baseline) // 2
-
-cv2.putText(new_frame, log_text, (x_pos, y_pos), font, font_scale, (0, 0, 0), thickness)
-
-return new_frame"""
 
 
 def video_log_synchronization(video_path=None):

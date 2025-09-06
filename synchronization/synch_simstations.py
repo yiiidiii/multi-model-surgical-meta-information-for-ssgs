@@ -83,16 +83,7 @@ def frames_to_video(frames_path, video_path, camera=None, fps=30):
     return output_path
 
 
-def merge_videos(video_paths, output_path, take="003_TKA"):
-    """
-    Merge four videos into a frame where camera one is bigger and above all other views.
-    Additionally, displays the log text at the current time on the right side.
-    Screen is split 1:1 for views and log text.
-    Args:
-        :param video_paths: List of paths to input videos
-        :param output_path: Path for output video
-        :param take: take num
-    """
+def prepare_captures(video_paths, output_path):
     TEXT_RATIO = 2
 
     # Open all video captures
@@ -117,51 +108,52 @@ def merge_videos(video_paths, output_path, take="003_TKA"):
         (int(width * TEXT_RATIO), height + third_height)
     )
     assert out.isOpened()
+    return out, caps, remainder, third_width, third_height
+
+
+def merge_videos(video_paths, output_path, filtered_log_base_path):
+    """
+    Merge four videos into a frame where camera one is bigger and above all other views.
+    Additionally, displays the log text at the current time on the right side.
+    Screen is split 1:1 for views and log text.
+    Args:
+        :param video_paths: List of paths to input videos
+        :param output_path: Path for output video
+        :param take: take num
+    """
+    out, caps, remainder, third_width, third_height = prepare_captures(video_paths, output_path)
 
     # real log content
-    take_data = get_take_data(take)
-    log_path = take_data["log_file_path"]
-    offset = take_data["offset"]
-    with open(log_path, "r") as f:
-        log_lines = f.readlines()
-    start_time_log = get_start_time(log_lines)
+    # take_data = get_take_data(take)
+    # log_path = take_data["log_file_path"]
+    # offset = take_data["offset"]
+    with open(filtered_log_base_path, "r") as f:
+        log_dict = json.load(f)
+    # start_time_log = get_start_time(log_lines)
 
     # combine all views and log lines
-    passed_seconds = 0
     last_lines = []
     curr_lines = []
-    """combined_view = combine_views(caps, third_width, third_height, remainder, frame_num=736)
 
-    # TODO: get all log text from this second and before
-    time = time + timedelta(seconds=current_time)
-    # if time >= offset
-    curr_lines, log_lines = get_lines_at_time(time, log_lines)  # offset? time + offset
-
-    lines_all = last_lines + curr_lines
-    frame = create_frame_with_text(lines_all, combined_view)
-
-    out.write(frame)"""
-    # time = time + timedelta(seconds=760)
-    log_time = start_time_log
+    log_list = list(log_dict.items())
+    passed_seconds = 0
     try:
         while True:
             print(passed_seconds)
             combined_view = combine_views(caps, third_width, third_height, remainder)
 
-            # DONE: get all log text from this second and before
-            if passed_seconds >= offset:
-                curr_lines, log_lines = get_lines_at_time(log_time, log_lines)
-                log_time = log_time + timedelta(seconds=1)
+            log_lines_curr = log_list[passed_seconds][1]
 
-            # --- only show the last 3 entries of the previous second to save time
-            frame = create_frame_with_text(curr_lines, last_lines[-3:], combined_view)
+            # --- If current logs not empty, only show the last 3 entries of the previous second to save time
+            frame = create_frame_with_text(log_lines_curr, last_lines, combined_view)
             out.write(frame)
 
             # --- update running params
             passed_seconds = passed_seconds + 1
-            last_lines = curr_lines
+            if log_lines_curr:
+                last_lines = log_lines_curr
 
-    except StopIteration:
+    except (StopIteration, IndexError):
         pass
 
     # Clean up
@@ -172,12 +164,13 @@ def merge_videos(video_paths, output_path, take="003_TKA"):
 
 if __name__ == '__main__':
 
-    take_list = ["003_TKA", "005_TKA", "009_TKA", "011_TKA", "037_TKA", "001_PKA", "004_PKA", "006_PKA"]
+    take_list = ["005_TKA", "009_TKA", "011_TKA", "037_TKA", "001_PKA", "004_PKA", "006_PKA"]
     # take_list = ["005_TKA"]
 
     for take in take_list:
         in_frames_path = f"/Volumes/T9/IDP/simstation_camera_views/{take}"
         out_video_path = f"/Users/yidima/UNI/Master/Semester_2/IDP/log_analysis/data/videos/{take}"
+        filtered_log_path = f"/Users/yidima/UNI/Master/Semester_2/IDP/log_analysis/data/logs_json_format/{take}_log.json"
 
         """cameras = [0, 1, 2, 3]
         # all frames of each camera view into a separate video file
@@ -187,5 +180,5 @@ if __name__ == '__main__':
             output_path = frames_to_video(in_frames_path, out_video_path, camera=cam_num, fps=30)"""
 
         # combine all views into one view
-        video_paths = glob(out_video_path + "/camera*.avi")
-        merge_videos(video_paths, out_video_path + "/merged_with_log.avi", take=take)
+        video_paths = glob(out_video_path + "/camera*")
+        merge_videos(video_paths, out_video_path + "/merged_with_log.avi", filtered_log_path)
