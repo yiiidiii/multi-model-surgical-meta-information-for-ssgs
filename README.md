@@ -146,6 +146,5 @@ the resulting json files in the folder `data/fused_log_metadata_rels`. Since not
 timepoints with empty relationship labels. 
 
 
-## Resulting Data Structure
-- Individual filtered log files: json file for each take with second as key and log lines as value
-- Synchronized information with rest of dataset: json file for each take with all metadata for each second of surgery. 
+## Presentation
+The project summary can be found in `presentation.pdf`. It contains more background information and visualizations, which can be useful for better understanding. 
