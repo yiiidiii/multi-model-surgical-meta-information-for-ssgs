@@ -41,9 +41,6 @@ def frames_to_video(frames_path, video_path, camera=None, fps=30):
 
 
 
-# for each video frame, create a new frame with the video frame smaller on the top of the frame and the
-# log log_text in the bottom of the frame
-
 def wrap_text(text, max_width):
     """
     wraps the text with line breaks

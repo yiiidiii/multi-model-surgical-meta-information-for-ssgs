@@ -3,7 +3,7 @@ import os
 
 rel_base_path = "data/relationships"
 logs_base_path = "data/logs_json_format"
-output_base_path = "/Volumes/T9/IDP/output"
+output_base_path = "data/fused_log_metadata"
 meta_base_path = "data/node_meta_info"
 
 def get_relations(take: str):
