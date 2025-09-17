@@ -1,7 +1,6 @@
 # Integrating Multi-Model Robot Meta-Information into Scene Graphs for holistic OR Modeling
 
 
-## Goal
 Modern ORs are using an increasing amount of technology and data sources that help us better understand and optimize surgical procedures. 
 Currently, OR modeling primarily relies on Semantic Scene Graphs, or SSGs, which provide both logical and visual representations of surgical scenes and interventions.
 But the holistic aspect of OR modeling can be improved by incorporating information from **multiple domains and modalities**.

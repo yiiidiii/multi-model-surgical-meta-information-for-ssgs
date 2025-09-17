@@ -122,8 +122,8 @@ def plot_error_distribution(timestamp_rec, timestamp_log, matching_pairs, offset
 
 def test():
     # Load the key event data from JSON files
-    log_p = "archive,4.tar.dir/vplog.2018-11-21-03_58_58_filtered.log_key_actions.json"
-    recording_key_events = load_time_key_events_from_json("data/keyframes_rec/012_PKA.json")
+    log_p = "archive,130.tar.dir/vplog.2023-01-18-11_27_09_filtered.log_key_actions.json"
+    recording_key_events = load_time_key_events_from_json("data/keyframes_rec/004_PKA.json")
     log_key_events = load_time_key_events_from_json(f"data/keyframes_log/{log_p}")
 
     # Extract timestamps and labels
@@ -135,7 +135,7 @@ def test():
     if not matching_pairs:
         print("No common key events found between recording and log.")
     else:
-        # Perform RANSAC alignment
+        # Perform RANSAC
         offset, inlier_mask = ransac_alignment(timestamps_rec, timestamps_log, matching_pairs)
         if offset is not None:
             print("Offset: ", offset)
